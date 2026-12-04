@@ -24,7 +24,7 @@ class AuthController
 
         User::create($data);
 
-        return redirect()->route('login')->with('success', 'Регистрация выполнена. Войдите в систему.');
+        return redirect()->route('login')->with('success', 'Регистрация выполнена.');
     }
 
     public function login(Request $request)
@@ -34,9 +34,6 @@ class AuthController
             'password' => ['required', 'string', 'max:72'],
         ]);
 
-        if (strlen($data['password']) > 72 || str_contains($data['password'], "\0") || !Auth::attempt($data)) {
-            return back()->withErrors(['login' => 'Неверный логин или пароль.'])->onlyInput('login');
-        }
 
         $request->session()->regenerate();
 
