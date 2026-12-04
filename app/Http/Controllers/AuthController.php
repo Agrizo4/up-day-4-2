@@ -34,7 +34,7 @@ class AuthController
             'password' => ['required', 'string', 'max:72'],
         ]);
 
-
+        Auth::attempt($data);
         $request->session()->regenerate();
 
         return redirect()->route('home');

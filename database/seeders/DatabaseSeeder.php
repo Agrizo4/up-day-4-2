@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Room;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -15,11 +16,19 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $admin = User::firstOrNew(['login' => 'Admin26']);
+        $admin->forceFill([
+            'name' => 'Администратор',
+            'phone' => '+70000000000',
+            'email' => 'admin@example.com',
+            'password' => 'Demo20',
+            'is_admin' => true,
+        ])->save();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        foreach ([
+            'Аудитория' => 'auditorium.jpg', 'Коворкинг' => 'coworking.jpg', 'Кинозал' => 'cinema.jpg',
+                 ] as $name => $image) {
+            Room::updateOrCreate(['name' => $name], ['image' => $image]);
+        }
     }
 }
